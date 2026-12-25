@@ -1,0 +1,9 @@
+rules_version = '2';
+// All access goes through the Spring Boot backend (Admin SDK bypasses these rules).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

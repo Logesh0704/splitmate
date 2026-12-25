@@ -1,0 +1,1 @@
+{ "projects": { "default": "demo-splitmate", "dev": "splitmate-dev", "test": "splitmate-test", "prod": "splitmate-prod" } }
