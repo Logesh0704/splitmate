@@ -12,3 +12,6 @@ GUEST=$(call "/$GID/members/guests" -d '{"displayName":"Sam"}' | json memberId)
 BODY="{\"title\":\"Groceries\",\"expenseDate\":\"2026-12-25\",\"totalAmountMinor\":10000,\"paidByMemberId\":\"$ME\",\"memberIds\":[\"$ME\",\"$GUEST\"]}"
 for i in 1 2; do call "/$GID/expenses" -H "Idempotency-Key: smoke-$GID" -d "$BODY"; echo; done
 call "/$GID/balances"; echo
+echo "--- my groups";  call ""; echo
+echo "--- members";    call "/$GID/members"; echo
+echo "--- expenses";   call "/$GID/expenses"; echo
